@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+scripts/__pycache__/
+src/github_digital_twin/__pycache__/
+*.pyc
+runtime/*.db
+runtime/*.log
+runtime/generated/
+runtime/*.sqlite
+.env
+src/github_digital_twin.egg-info/

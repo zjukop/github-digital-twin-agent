@@ -1,0 +1,9 @@
+services:
+  github-digital-twin:
+    build: .
+    container_name: github-digital-twin
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./runtime:/app/runtime

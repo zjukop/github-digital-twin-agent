@@ -1,0 +1,17 @@
+[Unit]
+Description=GitHub Digital Twin Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/github-digital-twin
+EnvironmentFile=/opt/github-digital-twin/.env
+ExecStart=/opt/github-digital-twin/.venv/bin/github-digital-twin
+Restart=always
+RestartSec=10
+StandardOutput=append:/opt/github-digital-twin/runtime/agent.log
+StandardError=append:/opt/github-digital-twin/runtime/agent.log
+
+[Install]
+WantedBy=multi-user.target

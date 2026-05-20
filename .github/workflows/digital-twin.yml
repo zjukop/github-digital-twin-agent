@@ -1,0 +1,53 @@
+name: github-digital-twin
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Run one cycle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GDT_GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_EMAIL: ${{ secrets.GDT_GITHUB_EMAIL }}
+          GITHUB_OWNER: ${{ secrets.GDT_GITHUB_OWNER }}
+          GDT_DRY_RUN: "false"
+          GDT_POLL_INTERVAL_SECONDS: "1800"
+          GDT_SEARCH_WINDOW_HOURS: "24"
+          GDT_PER_PAGE: "50"
+          GDT_TOP_K_CANDIDATES: "20"
+          GDT_CREATE_REPOS_PER_CYCLE: "1"
+          GDT_MAX_DAILY_REPOS: "1"
+          GDT_MIN_SCORE_TO_PUBLISH: "0.65"
+          GDT_REPO_NAME_PREFIX: "trend-lab"
+          GDT_DEFAULT_LICENSE: "mit"
+          GDT_DEFAULT_VISIBILITY: "public"
+          GDT_BRAIN_MODE: "auto"
+          GDT_OPENAI_MODEL: "gpt-5.5"
+          GDT_CONTRIBUTION_ENABLED: "true"
+          GDT_CONTRIBUTION_QUERY_LIMIT: "20"
+          GDT_CONTRIBUTION_ACTIONS_PER_CYCLE: "1"
+          GDT_CONTRIBUTION_DRY_RUN: ${{ secrets.GDT_CONTRIBUTION_DRY_RUN || 'true' }}
+          GDT_GROWTH_WATCH_LIMIT: "20"
+          GDT_REMOTE_STATE_ENABLED: "true"
+          GDT_REMOTE_STATE_REPO: ${{ secrets.GDT_REMOTE_STATE_REPO }}
+          GDT_REMOTE_STATE_PATH: ".digital-twin/state.json"
+          GDT_ALERT_CHANNEL: "none"
+          GDT_SOCIAL_WEBHOOK_URL: ${{ secrets.GDT_SOCIAL_WEBHOOK_URL }}
+        run: python scripts/run_once.py
