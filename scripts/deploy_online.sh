@@ -61,6 +61,9 @@ if [[ -n "${DEPLOY_OPENAI_API_KEY:-}" ]]; then
 else
   echo "DEPLOY_OPENAI_API_KEY not provided, workflow will run in fallback mode (rules/auto)."
 fi
+if [[ -n "${DEPLOY_OPENAI_BASE_URL:-}" ]]; then
+  printf "%s" "${DEPLOY_OPENAI_BASE_URL}" | gh secret set OPENAI_BASE_URL --repo "${repo_full}"
+fi
 printf "%s" "${DEPLOY_REMOTE_STATE_REPO}" | gh secret set GDT_REMOTE_STATE_REPO --repo "${repo_full}"
 printf "%s" "true" | gh secret set GDT_CONTRIBUTION_DRY_RUN --repo "${repo_full}"
 

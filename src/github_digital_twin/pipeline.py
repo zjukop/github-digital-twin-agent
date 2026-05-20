@@ -55,7 +55,7 @@ class DigitalTwinPipeline:
         self.publisher = Publisher(settings, self.github)
         self.social = SocialPublisher(settings.social_webhook_url)
         self.ai_brain = (
-            AIBrain(settings.openai_api_key, settings.openai_model)
+            AIBrain(settings.openai_api_key, settings.openai_model, settings.openai_base_url)
             if settings.openai_api_key and settings.brain_mode in {"auto", "llm"}
             else None
         )

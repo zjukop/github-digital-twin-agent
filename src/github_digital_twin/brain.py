@@ -44,8 +44,11 @@ def _normalize_slug(text: str) -> str:
 
 
 class AIBrain:
-    def __init__(self, api_key: str, model: str) -> None:
-        self.client = OpenAI(api_key=api_key)
+    def __init__(self, api_key: str, model: str, base_url: str | None = None) -> None:
+        if base_url:
+            self.client = OpenAI(api_key=api_key, base_url=base_url)
+        else:
+            self.client = OpenAI(api_key=api_key)
         self.model = model
 
     def generate_ideas(self, trend_repos: list[TrendRepo], limit: int = 1) -> BrainResult:

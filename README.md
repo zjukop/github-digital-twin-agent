@@ -33,6 +33,7 @@ cp .env.example .env
 
 - `GITHUB_TOKEN`：你的 GitHub PAT（必须）
 - `OPENAI_API_KEY`：你的 OpenAI/Codex API Key（建议，启用智能决策）
+- `OPENAI_BASE_URL`：可选，自定义 OpenAI 兼容网关地址
 - `GDT_DRY_RUN=true`（建议先保持 true）
 
 3. 单次运行（验证链路）：
@@ -76,6 +77,7 @@ bash scripts/deploy_online.sh
 可选环境变量：
 
 - `DEPLOY_OPENAI_API_KEY`（可选；不填则线上自动回退规则模式）
+- `DEPLOY_OPENAI_BASE_URL`（可选；配置自定义 OpenAI 兼容网关）
 - `DEPLOY_REPO_NAME`（默认 `github-digital-twin-agent`）
 - `DEPLOY_REPO_VISIBILITY`（默认 `public`）
 - `DEPLOY_DEFAULT_BRANCH`（默认 `main`）
@@ -113,6 +115,7 @@ sudo systemctl status github-digital-twin
 
 - `GITHUB_TOKEN`：GitHub PAT（repo 权限）
 - `OPENAI_API_KEY`：OpenAI API Key（用于 LLM 决策）
+- `OPENAI_BASE_URL`：可选，自定义 OpenAI 兼容网关地址
 - `GITHUB_EMAIL`：可选，操作者邮箱
 - `GITHUB_OWNER`：可选，默认使用 token 对应账号
 - `GDT_DRY_RUN`：默认 true；false 时会真实创建仓库

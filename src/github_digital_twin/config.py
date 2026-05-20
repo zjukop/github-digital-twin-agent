@@ -54,6 +54,7 @@ class Settings:
     telegram_chat_id: str | None
     social_webhook_url: str | None
     openai_api_key: str | None
+    openai_base_url: str | None
     openai_model: str
     brain_mode: str
     contribution_enabled: bool
@@ -100,6 +101,7 @@ class Settings:
             telegram_chat_id=os.environ.get("GDT_TELEGRAM_CHAT_ID"),
             social_webhook_url=os.environ.get("GDT_SOCIAL_WEBHOOK_URL"),
             openai_api_key=os.environ.get("OPENAI_API_KEY"),
+            openai_base_url=os.environ.get("OPENAI_BASE_URL"),
             openai_model=os.environ.get("GDT_OPENAI_MODEL", "gpt-5.5"),
             brain_mode=os.environ.get("GDT_BRAIN_MODE", "auto").strip().lower(),
             contribution_enabled=_to_bool(os.environ.get("GDT_CONTRIBUTION_ENABLED"), True),

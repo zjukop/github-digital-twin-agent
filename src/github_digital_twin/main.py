@@ -27,10 +27,11 @@ def run_forever(settings: Settings) -> None:
     pipeline = DigitalTwinPipeline(settings)
     logger = logging.getLogger(__name__)
     logger.info(
-        "GitHub digital twin started. dry_run=%s brain_mode=%s model=%s",
+        "GitHub digital twin started. dry_run=%s brain_mode=%s model=%s base_url=%s",
         settings.dry_run,
         settings.brain_mode,
         settings.openai_model,
+        bool(settings.openai_base_url),
     )
     while True:
         try:

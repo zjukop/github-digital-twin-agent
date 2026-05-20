@@ -29,6 +29,7 @@ def _fake_settings() -> Settings:
         telegram_chat_id=None,
         social_webhook_url=None,
         openai_api_key=None,
+        openai_base_url=None,
         openai_model="gpt-5.5",
         brain_mode="rules",
         contribution_enabled=False,

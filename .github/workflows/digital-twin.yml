@@ -25,6 +25,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GDT_GITHUB_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           GITHUB_EMAIL: ${{ secrets.GDT_GITHUB_EMAIL }}
           GITHUB_OWNER: ${{ secrets.GDT_GITHUB_OWNER }}
           GDT_DRY_RUN: "false"
